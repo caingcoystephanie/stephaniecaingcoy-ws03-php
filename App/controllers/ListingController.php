@@ -89,4 +89,23 @@ class ListingController
             inspectAndDie($fields);
         }
     }
+    public function search()
+    {
+        $keywords = $_GET['keywords'] ?? '';
+
+        $params = [
+            'keywords' => "%{$keywords}%"
+        ];
+
+        $listings = $this->db->query(
+            'SELECT * FROM listings 
+            WHERE title LIKE :keywords 
+            OR description LIKE :keywords',
+            $params
+        )->fetchAll();
+
+        loadView('listings/index', [
+            'listings' => $listings
+        ]);
+    }
 }

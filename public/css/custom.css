@@ -1,1152 +1,534 @@
 /* ============================================================
-   JOBSEEK — PREMIUM CUSTOM CSS v6
+   JOBSEEK — CUSTOM STYLESHEET
+   Pangalan ng Student: ______________________________
+   Theme Name:          Corporate Green
    ============================================================ */
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&family=Syne:wght@700;800&display=swap');
+/* --- Google Fonts Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Merriweather+Sans:wght@400;600;700&display=swap');
 
-/* ============================================================
-   DESIGN TOKENS
-   ============================================================ */
+
+/* ----------------------------------------------------------------
+   SECTION 1: MGA KULAY (Colors)
+   ---------------------------------------------------------------- */
+
 :root {
-  --sky:           #0284c7;
-  --sky-dark:      #0369a1;
-  --sky-light:     #e0f2fe;
-  --sky-mid:       #38bdf8;
-  --ink:           #0f172a;
-  --ink-mid:       #334155;
-  --ink-soft:      #64748b;
-  --ink-faint:     #94a3b8;
-  --surface:       #f0f4f8;
-  --surface-card:  #ffffff;
-  --border:        #e2e8f0;
-  --border-mid:    #cbd5e1;
-  --radius-card:   18px;
-  --radius-btn:    10px;
-  --shadow-card:   0 2px 16px rgba(15,23,42,0.07), 0 1px 3px rgba(15,23,42,0.04);
-  --shadow-hover:  0 20px 44px rgba(15,23,42,0.13), 0 4px 12px rgba(2,132,199,0.08);
-  --shadow-btn:    0 3px 10px rgba(2,132,199,0.28);
-  --shadow-btn-h:  0 6px 20px rgba(2,132,199,0.42);
-  --ease:          0.22s cubic-bezier(0.4,0,0.2,1);
+  --color-header:       #1B4332;   /* Deep forest green — header/nav */
+  --color-accent:       #2D6A4F;   /* Mid green — primary buttons & highlights */
+  --color-accent-light: #52B788;   /* Light green — hover states */
+  --color-page-bg:      #F4F6F4;   /* Soft gray-green page background */
+  --color-card-bg:      #FFFFFF;   /* Pure white cards */
+  --color-heading:      #FFFFFF;   /* White headings (on dark bg) */
+  --color-body-text:    #1C2B1F;   /* Near-black body text */
+  --color-link:         #FFFFFF;   /* Nav links */
+  --color-tag-bg:       #D8F3DC;   /* Soft green tag background */
+  --color-tag-text:     #1B4332;   /* Dark green tag text */
+  --color-footer:       #081C15;   /* Very dark green footer */
+  --showcase-overlay:   rgba(11, 40, 20, 0.62); /* Green-tinted hero overlay */
+
+  /* Extended palette */
+  --color-accent-gold:  #B7950B;   /* Subtle gold for premium accents */
+  --color-border:       #C8DDCB;   /* Subtle green-gray borders */
+  --color-muted:        #52735A;   /* Muted text / secondary labels */
+  --color-success-bg:   #D8F3DC;
+  --color-danger-bg:    #FDECEA;
 }
 
-/* ============================================================
-   GLOBAL BASE
-   ============================================================ */
-*, *::before, *::after { box-sizing: border-box; }
 
-html, body {
-  margin: 0; padding: 0;
-  font-family: 'DM Sans', sans-serif !important;
-  background: var(--surface) !important;
-  color: var(--ink) !important;
-  line-height: 1.6;
+/* ----------------------------------------------------------------
+   SECTION 2: MGA FONT (Typography)
+   ---------------------------------------------------------------- */
+
+:root {
+  --font-heading: 'Merriweather Sans', sans-serif;
+  --font-body:    'Inter', sans-serif;
+}
+
+
+/* ----------------------------------------------------------------
+   SECTION 3: HUGIS AT ESTILO (Shape & Style)
+   ---------------------------------------------------------------- */
+
+:root {
+  --border-radius:       6px;
+  --border-radius-pill:  30px;
+  --card-shadow:         0 1px 3px rgba(27, 67, 50, 0.08), 0 4px 16px rgba(27, 67, 50, 0.06);
+  --card-shadow-hover:   0 6px 24px rgba(27, 67, 50, 0.14);
+  --transition:          all 0.2s ease;
+}
+
+
+/* ================================================================
+   BASE RESETS & GLOBALS
+   ================================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body) !important;
+  background-color: var(--color-page-bg) !important;
+  color: var(--color-body-text) !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
   -webkit-font-smoothing: antialiased;
 }
 
-/* ============================================================
-   HEADER / NAVBAR
-   ============================================================ */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading) !important;
+  color: var(--color-heading) !important;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+a {
+  color: var(--color-link) !important;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  opacity: 0.85;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+
+/* ================================================================
+   HEADER & NAVIGATION
+   ================================================================ */
+
 header,
-nav,
-.navbar {
-  background: #ffffff !important;
-  border-bottom: 1px solid var(--border) !important;
-  box-shadow: 0 1px 12px rgba(15,23,42,0.07) !important;
-  padding: 0 2.5rem !important;
-  height: 68px !important;
+.bg-blue-900,
+.bg-blue-800 {
+  background-color: var(--color-header) !important;
+  border-bottom: 3px solid var(--color-accent-light) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.18) !important;
+}
+
+/* Force nav links to sit side by side, never stack */
+header nav,
+header .space-x-4,
+header .flex,
+.bg-blue-900 nav,
+.bg-blue-900 .space-x-4,
+.bg-blue-800 nav,
+.bg-blue-800 .space-x-4 {
   display: flex !important;
+  flex-direction: row !important;
   align-items: center !important;
-  justify-content: space-between !important;
-  position: sticky !important;
-  top: 0 !important;
-  z-index: 200 !important;
+  flex-wrap: nowrap !important;
+  gap: 8px !important;
 }
 
-/* Logo */
-header a:first-child,
-.navbar-brand,
-header .logo {
-  font-family: 'Syne', sans-serif !important;
-  font-size: 1.65rem !important;
-  font-weight: 800 !important;
-  color: var(--ink) !important;
-  text-decoration: none !important;
-  letter-spacing: -0.035em !important;
-  background: none !important;
-  border: none !important;
-  padding: 0 !important;
-  box-shadow: none !important;
-}
-
-/* Nav container */
-header ul, nav ul,
-header nav, header .nav-links {
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.6rem !important;
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-  height: auto !important;
-}
-
-/* Default nav links */
-header a, nav a {
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 0.88rem !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
-  border-radius: 8px !important;
-  padding: 0.42rem 0.9rem !important;
-  color: var(--ink-mid) !important;
-  background: transparent !important;
-  border: 1.5px solid transparent !important;
-  transition: all var(--ease) !important;
-}
-
-header a:hover, nav a:hover {
-  color: var(--sky) !important;
-  background: var(--sky-light) !important;
-}
-
-/* Welcome text */
-header span, nav span {
-  font-size: 0.85rem !important;
-  color: var(--ink-soft) !important;
-  font-weight: 500 !important;
-}
-
-/* Login — outlined, compact */
-header a[href*="login"],
-nav a[href*="login"],
-header a[href$="/login"],
-nav a[href$="/login"] {
-  color: var(--sky) !important;
-  background: transparent !important;
-  border: 2px solid var(--sky) !important;
-  padding: 0.42rem 1.2rem !important;
-  font-weight: 700 !important;
-  font-size: 0.88rem !important;
-}
-
-header a[href*="login"]:hover,
-nav a[href*="login"]:hover {
-  background: var(--sky-light) !important;
-  border-color: var(--sky-dark) !important;
-  color: var(--sky-dark) !important;
-}
-
-/* Register — solid, compact */
-header a[href*="register"],
-nav a[href*="register"],
-header a[href$="/register"],
-nav a[href$="/register"] {
-  color: #fff !important;
-  background: var(--sky) !important;
-  border: 2px solid var(--sky) !important;
-  padding: 0.42rem 1.2rem !important;
-  font-weight: 700 !important;
-  font-size: 0.88rem !important;
-  box-shadow: var(--shadow-btn) !important;
-}
-
-header a[href*="register"]:hover,
-nav a[href*="register"]:hover {
-  background: var(--sky-dark) !important;
-  border-color: var(--sky-dark) !important;
-  box-shadow: var(--shadow-btn-h) !important;
-  transform: translateY(-1px) !important;
-}
-
-/* Post a Job — compact nav button */
-header a[href*="create"],
-header a[href*="listings/create"],
-nav a[href*="create"] {
-  color: #fff !important;
-  background: var(--sky) !important;
-  border: 2px solid var(--sky) !important;
-  padding: 0.42rem 1.2rem !important;
-  font-weight: 700 !important;
-  font-size: 0.88rem !important;
-  box-shadow: var(--shadow-btn) !important;
+header a,
+.bg-blue-900 a,
+.bg-blue-800 a {
+  color: #D8F3DC !important;
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  padding: 6px 14px;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  white-space: nowrap !important;
   display: inline-flex !important;
   align-items: center !important;
-  gap: 0.3rem !important;
 }
 
-header a[href*="create"]:hover,
-nav a[href*="create"]:hover {
-  background: var(--sky-dark) !important;
-  border-color: var(--sky-dark) !important;
-  box-shadow: var(--shadow-btn-h) !important;
-  transform: translateY(-1px) !important;
+header a:hover,
+.bg-blue-900 a:hover {
+  background-color: rgba(82, 183, 136, 0.18) !important;
+  color: #FFFFFF !important;
+  opacity: 1;
 }
 
-/* Logout — small text-style, not a big block */
-header a[href*="logout"],
-nav a[href*="logout"] {
-  color: var(--ink-soft) !important;
-  background: transparent !important;
-  border: 1.5px solid var(--border-mid) !important;
-  padding: 0.38rem 0.9rem !important;
-  font-size: 0.82rem !important;
-  font-weight: 600 !important;
-  border-radius: 7px !important;
-}
-
-header a[href*="logout"]:hover,
-nav a[href*="logout"]:hover {
-  background: #fef2f2 !important;
-  color: #dc2626 !important;
-  border-color: #fca5a5 !important;
-}
-
-/* ============================================================
-   HERO / SHOWCASE — restored to original wide search bar style
-   ============================================================ */
-.showcase,
-main > section:first-child,
-main > div:first-child {
-  position: relative !important;
-  background:
-    linear-gradient(155deg, rgba(7,24,54,0.90) 0%, rgba(2,100,155,0.75) 55%, rgba(56,189,248,0.2) 100%),
-    url('../images/showcase.jpg') center / cover no-repeat !important;
-  padding: 7rem 1.5rem 8rem !important;
-  text-align: center !important;
-  margin-top: 0 !important;
-  overflow: hidden !important;
-  min-height: 420px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  justify-content: center !important;
-}
-
-.showcase::before {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  background: radial-gradient(ellipse 75% 55% at 50% 25%, rgba(56,189,248,0.14) 0%, transparent 68%) !important;
-  pointer-events: none !important;
-}
-
-.showcase h1,
-main > div:first-child h1 {
-  font-family: 'Syne', sans-serif !important;
-  font-size: clamp(2rem, 5vw, 3.4rem) !important;
+/* Logo / Brand text in header */
+header h1,
+.bg-blue-900 h1,
+.bg-blue-800 h1 {
+  font-size: 1.5rem !important;
   font-weight: 800 !important;
-  color: #fff !important;
-  text-shadow: 0 2px 32px rgba(0,0,0,0.4) !important;
-  margin: 0 0 2.5rem !important;
+  letter-spacing: -0.02em;
+  color: #FFFFFF !important;
+}
+
+
+/* ================================================================
+   ACCENT / BUTTONS
+   ================================================================ */
+
+.bg-yellow-500,
+.bg-blue-500,
+.bg-green-500 {
+  background-color: var(--color-accent) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+  transition: var(--transition);
+}
+
+.hover\:bg-yellow-600:hover,
+.hover\:bg-blue-600:hover,
+.hover\:bg-green-600:hover {
+  background-color: var(--color-accent-light) !important;
+  filter: none;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(45, 106, 79, 0.35) !important;
+}
+
+.text-yellow-500 {
+  color: var(--color-accent-light) !important;
+}
+
+/* Primary CTA button (Post a Job) */
+a.btn-primary-action {
+  background-color: var(--color-accent-light) !important;
+  color: #FFFFFF !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+  width: fit-content !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding: 10px 24px !important;
+  font-weight: 600 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.04em;
+  border-radius: var(--border-radius) !important;
+  border: none !important;
+  box-shadow: 0 2px 8px rgba(45, 106, 79, 0.3);
+  transition: var(--transition);
+}
+
+a.btn-primary-action:hover {
+  background-color: #40916C !important;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(45, 106, 79, 0.4) !important;
+}
+
+button,
+[type='button'],
+[type='submit'],
+[type='reset'] {
+  font-family: var(--font-body) !important;
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+
+/* ================================================================
+   CARDS & WHITE SURFACES
+   ================================================================ */
+
+.bg-white {
+  background-color: var(--color-card-bg) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--card-shadow) !important;
+  border: 1px solid var(--color-border) !important;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.bg-white:hover {
+  box-shadow: var(--card-shadow-hover) !important;
+  transform: translateY(-2px);
+}
+
+/* Headings inside white cards should be dark */
+.bg-white h2,
+.bg-white h3,
+.bg-red-500 {
+  color: #1B4332 !important;
+  font-weight: 700 !important;
+}
+
+/* Job listing cards — left border accent */
+.bg-white.block,
+a.bg-white.block {
+  border-left: 4px solid var(--color-accent-light) !important;
+  padding-left: 1.25rem !important;
+}
+
+
+/* ================================================================
+   TAGS / BADGES
+   ================================================================ */
+
+.bg-indigo-100 {
+  background-color: var(--color-tag-bg) !important;
+  border: 1px solid #B7E4C7 !important;
+}
+
+.text-indigo-700,
+.text-indigo-800 {
+  color: var(--color-tag-text) !important;
+  font-weight: 600;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Full / Part-time / Remote status badges */
+.bg-green-100 {
+  background-color: #D8F3DC !important;
+}
+
+.bg-red-100 {
+  background-color: #FDECEA !important;
+}
+
+.rounded-full {
+  border-radius: var(--border-radius-pill) !important;
+}
+
+
+/* ================================================================
+   HERO / SHOWCASE SECTION
+   ================================================================ */
+
+.showcase {
+  background-image: url('../images/showcase.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.overlay {
+  background-color: var(--showcase-overlay) !important;
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 1;
+}
+
+/* Hero heading */
+.h2-style {
+  font-size: 3.2rem !important;
+  font-weight: 800 !important;
   letter-spacing: -0.03em !important;
-  line-height: 1.12 !important;
+  line-height: 1.1 !important;
+  color: #FFFFFF !important;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.3);
 }
 
-.showcase p,
-main > div:first-child > p {
-  color: rgba(255,255,255,0.82) !important;
-  font-size: 1.05rem !important;
-  margin: 0 0 2rem !important;
-  font-weight: 400 !important;
-}
-
-/* ── Search form — wide pill-style like original ── */
-.showcase form,
-main > div:first-child form {
-  background: rgba(255,255,255,0.97) !important;
-  backdrop-filter: blur(12px) !important;
-  max-width: 860px !important;
-  width: 94% !important;
-  margin: 0 auto !important;
-  padding: 0.6rem 0.6rem 0.6rem 1.5rem !important;
-  border-radius: 60px !important;
-  box-shadow:
-    0 24px 56px rgba(7,24,54,0.28),
-    0 6px 20px rgba(2,132,199,0.12) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.5rem !important;
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-.showcase form input[type="text"],
-.showcase form select,
-main > div:first-child form input[type="text"],
-main > div:first-child form select {
-  flex: 1 !important;
-  background: transparent !important;
-  border: none !important;
-  padding: 0.7rem 0.5rem !important;
-  color: var(--ink) !important;
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 0.95rem !important;
-  font-weight: 500 !important;
-  outline: none !important;
-  -webkit-appearance: none !important;
-  width: auto !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-.showcase form input[type="text"]::placeholder {
-  color: var(--ink-faint) !important;
-}
-
-/* Divider between keyword and location */
-.showcase form input[type="text"] + input[type="text"],
-.showcase form input[type="text"] + select {
-  border-left: 1.5px solid var(--border-mid) !important;
-  padding-left: 1rem !important;
-}
-
-.showcase form button,
-.showcase form input[type="submit"],
-main > div:first-child form button {
-  background: var(--sky) !important;
-  color: #fff !important;
-  font-family: 'DM Sans', sans-serif !important;
-  padding: 0.75rem 1.75rem !important;
-  border-radius: 50px !important;
-  font-size: 0.94rem !important;
-  font-weight: 700 !important;
-  border: none !important;
-  cursor: pointer !important;
-  white-space: nowrap !important;
-  box-shadow: 0 2px 10px rgba(2,132,199,0.3) !important;
-  transition: all var(--ease) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.4rem !important;
-  flex-shrink: 0 !important;
-}
-
-.showcase form button:hover,
-main > div:first-child form button:hover {
-  background: var(--sky-dark) !important;
-  box-shadow: var(--shadow-btn-h) !important;
-  transform: translateY(-1px) !important;
-}
-
-/* ============================================================
-   SECTION HEADINGS
-   ============================================================ */
-main h2, .section-title {
-  font-family: 'Syne', sans-serif !important;
-  font-weight: 800 !important;
-  font-size: clamp(1.5rem, 3vw, 2rem) !important;
-  color: var(--ink) !important;
-  letter-spacing: -0.025em !important;
-  text-align: center !important;
-  margin: 3.5rem 0 0.4rem !important;
-  line-height: 1.2 !important;
-}
-
-main > p.text-center, .section-sub {
-  text-align: center !important;
-  color: var(--ink-soft) !important;
-  font-size: 1rem !important;
-  margin-bottom: 2.5rem !important;
-}
-
-/* ============================================================
-   JOB CARDS GRID
-   ============================================================ */
-div.grid, .grid, .md\:grid-cols-3,
-main .grid, #jobs-container {
-  max-width: 1200px !important;
-  margin: 0 auto 4rem auto !important;
-  padding: 0 2rem !important;
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)) !important;
-  gap: 1.75rem !important;
-}
-
-/* Card shell */
-div.grid > div,
-.md\:grid-cols-3 > div,
-.bg-white, .job-card,
-main .bg-white,
-#jobs-container .bg-white {
-  background: var(--surface-card) !important;
-  border-radius: var(--radius-card) !important;
-  padding: 0 !important;
-  border: 1px solid var(--border) !important;
-  border-top: none !important;
-  box-shadow: var(--shadow-card) !important;
-  transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease) !important;
-  position: relative !important;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-  cursor: pointer !important;
-}
-
-/* Gradient accent bar */
-div.grid > div::before,
-.md\:grid-cols-3 > div::before,
-.bg-white::before, main .bg-white::before {
-  content: '' !important;
-  display: block !important;
-  height: 5px !important;
-  width: 100% !important;
-  background: linear-gradient(90deg, var(--sky) 0%, var(--sky-mid) 100%) !important;
-  flex-shrink: 0 !important;
-}
-
-div.grid > div:hover,
-.md\:grid-cols-3 > div:hover,
-main .bg-white:hover {
-  transform: translateY(-6px) !important;
-  box-shadow: var(--shadow-hover) !important;
-  border-color: #bae6fd !important;
-}
-
-/* Card content padding */
-div.grid > div h2, div.grid > div h3,
-div.grid > div p, div.grid > div ul,
-main .bg-white h2, main .bg-white h3,
-main .bg-white p, main .bg-white ul {
-  padding-left: 1.75rem !important;
-  padding-right: 1.75rem !important;
-}
-
-/* Job title */
-div.grid > div h3, div.grid > div h2,
-main .bg-white h3, main .bg-white h2 {
-  font-family: 'Syne', sans-serif !important;
-  font-size: 1.12rem !important;
-  font-weight: 800 !important;
-  color: var(--ink) !important;
-  margin: 1.5rem 0 0.6rem !important;
-  line-height: 1.25 !important;
-  letter-spacing: -0.02em !important;
-}
-
-/* Job description */
-div.grid > div p, main .bg-white p {
-  font-size: 0.88rem !important;
-  color: var(--ink-soft) !important;
-  line-height: 1.75 !important;
-  margin: 0 0 0.75rem !important;
-}
-
-/* Meta list */
-div.grid ul, main .bg-white ul { margin: 0.25rem 0 0.5rem !important; }
-
-div.grid li, main .bg-white li, #jobs-container li {
-  list-style: none !important;
-  list-style-type: none !important;
-  padding: 0.08rem 1.75rem !important;
-  margin: 0 0 0.3rem !important;
-  font-size: 0.875rem !important;
-  color: var(--ink-mid) !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 0.35rem !important;
-}
-
-div.grid li strong, main .bg-white li strong {
-  color: var(--ink) !important;
-  font-weight: 600 !important;
-}
-
-/* LOCAL badge */
-div.grid span.bg-blue-500,
-main .bg-white span.bg-blue-500,
-div.grid .bg-blue-500:not(a),
-main .bg-white .bg-blue-500:not(a) {
-  display: inline-flex !important;
-  align-items: center !important;
-  padding: 0.18rem 0.6rem !important;
-  font-size: 0.67rem !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  letter-spacing: 0.07em !important;
-  border-radius: 5px !important;
-  background: var(--sky-light) !important;
-  color: var(--sky-dark) !important;
-  border: 1px solid #bae6fd !important;
-  white-space: nowrap !important;
-  margin-left: 0.4rem !important;
-  vertical-align: middle !important;
-}
-
-/* ── Details — proper button, not a plain link ── */
-div.grid a[href*="details"],
-div.grid a[href*="listings"],
-main .bg-white a[href*="details"],
-main .bg-white a[href*="listings"],
-#jobs-container a[href*="details"] {
-  display: block !important;               /* Keeps it as a block element */
-  width: 150px !important;                 /* Restricts its width so it stays small */
-  text-align: center !important;
-  background: var(--sky) !important;
-  color: #fff !important;
-  padding: 0.55rem 1.25rem !important;     /* Keeps the slim, clean padding */
-  margin: 0.75rem auto 1.5rem auto !important; /* The 'auto' on left/right forces it to the absolute center */
-  border-radius: var(--radius-btn) !important;
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 0.8rem !important;            
-  font-weight: 700 !important;
-  text-decoration: none !important;
-  box-shadow: var(--shadow-btn) !important;
-  transition: all var(--ease) !important;
-  letter-spacing: 0.01em !important;
-  border-top: 1px solid var(--border) !important;
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-/* Stretch full card clickable */
-div.grid a[href*="details"]::before,
-main .bg-white a[href*="details"]::before {
-  content: '' !important;
-  position: absolute !important;
-  top: -9999px !important;
-  left: -9999px !important;
-  right: -9999px !important;
-  bottom: -9999px !important;
-  z-index: 0 !important;
-}
-
-div.grid a[href*="details"]:hover,
-main .bg-white a[href*="details"]:hover {
-  background: var(--sky-dark) !important;
-  box-shadow: var(--shadow-btn-h) !important;
-  transform: translateY(-1px) !important;
-  color: #fff !important;
-}
-
-/* ============================================================
-   JOB DETAIL PAGE (localhost/listings/2)
-   ============================================================ */
-/* Ensure the overall page wrapper has safety padding so cards never touch the screen edge */
-main {
-  padding: 2rem 1.5rem 5rem !important;
-}
-
-main > div.bg-white,
-.listing-detail {
-  max-width: 860px !important;
-  margin: 2rem auto !important;
-  /* Massive padding buff: 2.5rem top/bottom, 3.5rem left/right for deep breathing room */
-  padding: 2.5rem 3.5rem !important; 
-  background: #fff !important;
-  border-radius: 20px !important;
-  box-shadow: var(--shadow-card) !important;
-  border: 1px solid var(--border) !important;
-  box-sizing: border-box !important;
-  text-align: left !important;
-}
-
-/* Force EVERYTHING inside the job cards to stay away from the edges */
-/* 1. Target the outermost wrapper to make sure it doesn't touch the screen edges */
-main, 
-#jobs-container,
-div:has(> .listing-detail) {
-  padding-left: 2rem !important;
-  padding-right: 2rem !important;
-  box-sizing: border-box !important;
-}
-
-/* 2. Overhaul the white card container completely */
-main div[class*="bg-white"],
-main > div,
-.listing-detail {
-  max-width: 860px !important;
-  margin: 2.5rem auto !important;
-  
-  /* Deeply force 3.5rem (56px) space on the left and right */
-  padding: 3rem 3.5rem !important; 
-  
-  background: #fff !important;
-  border-radius: 20px !important;
-  box-shadow: var(--shadow-card) !important;
-  border: 1px solid var(--border) !important;
-  box-sizing: border-box !important;
-}
-
-/* 3. ABSOLUTE FIX: Force every single text element, list, and header inside the card inwards */
-main div[class*="bg-white"] *,
-.listing-detail *,
-main > div > * {
-  box-sizing: border-box !important;
-}
-
-/* 4. Shift paragraph text and direct text inside the card */
-main div[class*="bg-white"] p,
-.listing-detail p,
-main div[class*="bg-white"] {
-  line-height: 1.75 !important;
+.marg-bot {
   margin-bottom: 1.5rem !important;
 }
 
-/* 5. Force the Bullet points (Salary, Location, Tags) deeply inward */
-main div[class*="bg-white"] ul,
-.listing-detail ul {
-  padding-left: 2.5rem !important; /* Moves bullets far away from the left border */
-  margin: 1.5rem 0 !important;
+/* Search bar inside hero */
+input[type="text"],
+input[type="search"],
+select {
+  font-family: var(--font-body) !important;
+  border: 1.5px solid var(--color-border) !important;
+  border-radius: var(--border-radius) !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  color: var(--color-body-text) !important;
+  background-color: #FFFFFF !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
 }
 
-main div[class*="bg-white"] li,
-.listing-detail li {
-  margin-bottom: 0.6rem !important;
+input[type="text"]:focus,
+input[type="search"]:focus,
+select:focus {
+  border-color: var(--color-accent-light) !important;
+  box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.2) !important;
 }
 
-/* Headings Space adjustments */
-main h1 {
-  margin-top: 1rem !important;
-  margin-bottom: 1.5rem !important;
+
+/* ================================================================
+   PAGE BACKGROUND & LAYOUT
+   ================================================================ */
+
+.bg-gray-100 {
+  background-color: var(--color-page-bg) !important;
 }
 
-main div[class*="bg-white"] h2,
-main div[class*="bg-white"] h3,
-.listing-detail h2,
-.listing-detail h3 {
-  font-family: 'Syne', sans-serif !important;
-  font-weight: 800 !important;
-  font-size: 1.3rem !important;
-  color: var(--ink) !important;
-  margin-top: 2.5rem !important;
-  margin-bottom: 1rem !important;
-  letter-spacing: -0.02em !important;
+/* Section dividers */
+.my-6,
+.my-5 {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
 }
 
-/* ============================================================
-   REGISTER PAGE — centered card (not full width)
-   ============================================================ */
-body:has(form[action*="register"]) main {
-  min-height: calc(100vh - 68px) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  padding: 3rem 1.5rem !important;
+
+/* ================================================================
+   LINKS (inside cards / body)
+   ================================================================ */
+
+.text-blue-700,
+.text-blue-500,
+.text-blue-900 {
+  color: var(--color-accent) !important;
+  font-weight: 500;
 }
 
-body:has(form[action*="register"]) main > div {
-  background: #fff !important;
-  border-radius: 20px !important;
-  padding: 3rem 3.5rem !important;
-  width: 100% !important;
-  max-width: 480px !important;
-  box-shadow:
-    0 8px 40px rgba(15,23,42,0.12),
-    0 2px 8px rgba(15,23,42,0.06),
-    0 0 0 1px var(--border) !important;
-  margin: 0 auto !important;
+.text-blue-700:hover,
+.text-blue-500:hover {
+  color: var(--color-accent-light) !important;
 }
 
-body:has(form[action*="register"]) main h1,
-body:has(form[action*="register"]) main h2 {
-  font-family: 'Syne', sans-serif !important;
-  font-size: 1.75rem !important;
-  font-weight: 800 !important;
-  color: var(--ink) !important;
-  margin: 0 0 0.35rem !important;
-  letter-spacing: -0.03em !important;
-  text-align: center !important;
+/* Job card click-through link */
+.copy-right,
+.bg-white a.block {
+  background-color: #EBF5EE !important;
+  border-radius: var(--border-radius) !important;
+  transition: var(--transition);
 }
 
-body:has(form[action*="register"]) main > div > p {
-  text-align: center !important;
-  color: var(--ink-soft) !important;
-  font-size: 0.9rem !important;
-  margin: 0 0 1.75rem !important;
-  padding: 0 !important;
+.bg-white a.block:hover {
+  background-color: #D8F3DC !important;
 }
 
-/* Shared inputs for login + register */
-body:has(form[action*="login"]) input,
-body:has(form[action*="login"]) select,
-body:has(form[action*="register"]) input,
-body:has(form[action*="register"]) select {
-  width: 100% !important;
-  background: var(--surface) !important;
-  border: 1.5px solid var(--border-mid) !important;
-  padding: 0.8rem 1.1rem !important;
-  border-radius: var(--radius-btn) !important;
-  color: var(--ink) !important;
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 0.94rem !important;
-  font-weight: 500 !important;
-  outline: none !important;
-  margin-bottom: 1rem !important;
-  transition: border-color var(--ease), box-shadow var(--ease) !important;
-  -webkit-appearance: none !important;
-}
 
-body:has(form[action*="login"]) input:focus,
-body:has(form[action*="register"]) input:focus {
-  border-color: var(--sky) !important;
-  background: #fff !important;
-  box-shadow: 0 0 0 3.5px rgba(2,132,199,0.13) !important;
-}
-
-body:has(form[action*="login"]) input::placeholder,
-body:has(form[action*="register"]) input::placeholder {
-  color: var(--ink-faint) !important;
-}
-
-body:has(form[action*="login"]) label,
-body:has(form[action*="register"]) label {
-  display: block !important;
-  font-size: 0.84rem !important;
-  font-weight: 700 !important;
-  color: var(--ink-mid) !important;
-  margin-bottom: 0.4rem !important;
-}
-
-body:has(form[action*="login"]) button[type="submit"],
-body:has(form[action*="login"]) input[type="submit"],
-body:has(form[action*="register"]) button[type="submit"],
-body:has(form[action*="register"]) input[type="submit"] {
-  width: 100% !important;
-  background: var(--sky) !important;
-  color: #fff !important;
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 1rem !important;
-  font-weight: 700 !important;
-  padding: 0.88rem 1.5rem !important;
-  border-radius: var(--radius-btn) !important;
-  border: none !important;
-  cursor: pointer !important;
-  box-shadow: var(--shadow-btn) !important;
-  transition: all var(--ease) !important;
-  margin-top: 0.5rem !important;
-}
-
-body:has(form[action*="login"]) button[type="submit"]:hover,
-body:has(form[action*="register"]) button[type="submit"]:hover {
-  background: var(--sky-dark) !important;
-  box-shadow: var(--shadow-btn-h) !important;
-  transform: translateY(-1px) !important;
-}
-
-body:has(form[action*="login"]) main a,
-body:has(form[action*="register"]) main a {
-  color: var(--sky) !important;
-  font-weight: 600 !important;
-  text-decoration: none !important;
-}
-
-body:has(form[action*="login"]) main a:hover,
-body:has(form[action*="register"]) main a:hover {
-  color: var(--sky-dark) !important;
-  text-decoration: underline !important;
-}
-
-/* ============================================================
-   POST A JOB / CREATE LISTING — wide layout like login used to be
-   ============================================================ */
-body:has(form[action*="create"]) main,
-body:has(form[action*="listings/create"]) main {
-  padding: 3rem 2rem 5rem !important;
-  background: var(--surface) !important;
-}
-
-/* Page title */
-body:has(form[action*="create"]) main h1 {
-  font-family: 'Syne', sans-serif !important;
-  font-size: clamp(1.6rem, 3vw, 2.2rem) !important;
-  font-weight: 800 !important;
-  color: var(--ink) !important;
-  text-align: center !important;
-  margin: 0 0 2.5rem !important;
-  letter-spacing: -0.03em !important;
-}
-
-/* Form card — WIDENED to max-width 1200px */
-body:has(form[action*="create"]) form,
-form[action*="create"],
-form[action*="listings"] {
-  background: #fff !important;
-  border-radius: 20px !important;
-  border: 1px solid var(--border) !important;
-  box-shadow: var(--shadow-card) !important;
-  max-width: 1200px !important;        
-  width: 100% !important;             
-  margin: 0 auto !important;
-  padding: 0 !important;
-  overflow: hidden !important;
-}
-
-/* Section label inside form */
-body:has(form[action*="create"]) form h2,
-form[action*="create"] h2,
-form[action*="listings"] h2 {
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 0.72rem !important;
-  font-weight: 800 !important;
-  color: var(--sky-dark) !important;
-  background: var(--sky-light) !important;
-  padding: 0.9rem 2.5rem !important;
-  margin: 0 !important;
-  letter-spacing: 0.12em !important;
-  text-align: left !important;
-  border-bottom: 1px solid #bae6fd !important;
-  text-transform: uppercase !important;
-}
-
-/* Direct child inputs/textareas/selects/labels with side padding */
-form[action*="create"] > label,
-form[action*="listings"] > label {
-  display: block !important;
-  font-size: 0.84rem !important;
-  font-weight: 700 !important;
-  color: var(--ink-mid) !important;
-  margin: 1.4rem 2.5rem 0.4rem !important;
-  letter-spacing: 0.01em !important;
-}
-
-form[action*="create"] > input,
-form[action*="create"] > textarea,
-form[action*="create"] > select,
-form[action*="listings"] > input,
-form[action*="listings"] > textarea,
-form[action*="listings"] > select {
-  display: block !important;
-  width: calc(100% - 5rem) !important;
-  margin: 0 2.5rem !important;
-  background: var(--surface) !important;
-  border: 1.5px solid var(--border-mid) !important;
-  padding: 0.82rem 1.1rem !important;
-  border-radius: var(--radius-btn) !important;
-  color: var(--ink) !important;
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 0.94rem !important;
-  font-weight: 500 !important;
-  outline: none !important;
-  transition: border-color var(--ease), box-shadow var(--ease) !important;
-  -webkit-appearance: none !important;
-}
-
-form[action*="create"] > textarea,
-form[action*="listings"] > textarea {
-  min-height: 130px !important;
-  resize: vertical !important;
-  line-height: 1.65 !important;
-}
-
-form[action*="create"] > input:focus,
-form[action*="create"] > textarea:focus,
-form[action*="listings"] > input:focus,
-form[action*="listings"] > textarea:focus {
-  border-color: var(--sky) !important;
-  background: #fff !important;
-  box-shadow: 0 0 0 3.5px rgba(2,132,199,0.13) !important;
-}
-
-form[action*="create"] > input::placeholder,
-form[action*="create"] > textarea::placeholder,
-form[action*="listings"] > input::placeholder,
-form[action*="listings"] > textarea::placeholder {
-  color: var(--ink-faint) !important;
-}
-
-/* Last input before a section heading gets bottom margin */
-form[action*="create"] > input + h2,
-form[action*="listings"] > input + h2,
-form[action*="create"] > textarea + h2 {
-  margin-top: 2rem !important;
-}
-
-/* ============================================================
-   SHARED STRUCTURAL DESIGN FOR BOTH BUTTONS
-   ============================================================ */
-form[action*="create"] > button[type="submit"],
-form[action*="create"] > input[type="submit"],
-form[action*="listings"] > button[type="submit"],
-form[action*="listings"] > input[type="submit"],
-body:has(form[action*="create"]) form button[type="submit"],
-body:has(form[action*="create"]) form input[type="submit"],
-form[action*="create"] > a,
-form[action*="listings"] > a,
-body:has(form[action*="create"]) form a[href]:not([href*="create"]) {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  font-family: 'DM Sans', sans-serif !important;
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
-  height: 48px !important;                 /* Made slightly taller */
-  width: 165px !important;                  /* Bumped width up from 140px to 165px */
-  border-radius: var(--radius-btn) !important;
-  text-decoration: none !important;
-  cursor: pointer !important;
-  transition: all var(--ease) !important;
-  letter-spacing: 0.01em !important;
-}
-
-/* SAVE BUTTON specific styling (Premium Gradient Theme) */
-form[action*="create"] > button[type="submit"],
-form[action*="create"] > input[type="submit"],
-form[action*="listings"] > button[type="submit"],
-form[action*="listings"] > input[type="submit"],
-body:has(form[action*="create"]) form button[type="submit"],
-body:has(form[action*="create"]) form input[type="submit"] {
-  background: linear-gradient(135deg, var(--sky) 0%, var(--sky-dark) 100%) !important; /* Premium Gradient setup */
-  color: #fff !important;
-  border: none !important;
-  box-shadow: 0 4px 14px rgba(14,165,233,0.3), inset 0 1px 0 rgba(255,255,255,0.2) !important; /* Added internal top lighting strip */
-  margin: 2.5rem 0 3rem 2.5rem !important;
-}
-
-form[action*="create"] > button[type="submit"]:hover,
-body:has(form[action*="create"]) form button[type="submit"]:hover {
-  background: linear-gradient(135deg, var(--sky-dark) 0%, var(--sky-deep) 100%) !important;
-  box-shadow: 0 6px 20px rgba(14,165,233,0.45) !important;
-  transform: translateY(-1px) !important;
-}
-
-/* CANCEL BUTTON specific styling (Muted Gray/Border Theme) */
-form[action*="create"] > a,
-form[action*="listings"] > a,
-body:has(form[action*="create"]) form a[href]:not([href*="create"]) {
-  background: #fff !important;
-  color: var(--ink-soft) !important;
-  border: 1.5px solid var(--border-mid) !important;
-  box-shadow: none !important;
-  margin: 2.5rem 0 3rem 1rem !important;    
-}
-
-form[action*="create"] > a:hover,
-body:has(form[action*="create"]) form a:hover {
-  background: var(--surface) !important;
-  border-color: var(--ink-faint) !important;
-  color: var(--ink) !important;
-  transform: translateY(-1px) !important;
-}
-
-/* ============================================================
-   "LOOKING TO HIRE?" SECTION
-   ============================================================ */
-main > div:not(.showcase):not([class*="bg-blue"]):has(h2) {
-  background: linear-gradient(135deg, #f0f9ff 0%, #e8f4fd 60%, #f8fafc 100%) !important;
-  border: 1px solid #bae6fd !important;
-  border-radius: 20px !important;
-  max-width: 1160px !important;
-  margin: 0 auto 4rem !important;
-  padding: 3rem !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 2rem !important;
-  position: relative !important;
-  overflow: hidden !important;
-  box-shadow: 0 4px 24px rgba(2,132,199,0.07) !important;
-}
-
-main > div:not(.showcase):not([class*="bg-blue"]):has(h2)::after {
-  content: '' !important;
-  position: absolute !important;
-  right: -80px !important; top: -80px !important;
-  width: 300px !important; height: 300px !important;
-  border-radius: 50% !important;
-  background: radial-gradient(circle, rgba(2,132,199,0.09) 0%, transparent 70%) !important;
-  pointer-events: none !important;
-}
-
-main > div:not(.showcase):not([class*="bg-blue"]):has(h2) h2 {
-  font-family: 'Syne', sans-serif !important;
-  font-size: clamp(1.4rem, 2.5vw, 1.9rem) !important;
-  font-weight: 800 !important;
-  color: var(--ink) !important;
-  margin: 0 0 0.5rem !important;
-  text-align: left !important;
-}
-
-main > div:not(.showcase):not([class*="bg-blue"]):has(h2) p {
-  color: var(--ink-soft) !important;
-  font-size: 0.95rem !important;
-  margin: 0 !important;
-  text-align: left !important;
-  padding: 0 !important;
-}
-
-main > div:not(.showcase):not([class*="bg-blue"]):has(h2) a {
-  display: inline-flex !important;
-  align-items: center !important;
-  background: var(--sky) !important;
-  color: #fff !important;
-  padding: 0.88rem 2rem !important;
-  border-radius: var(--radius-btn) !important;
-  font-weight: 700 !important;
-  font-size: 0.94rem !important;
-  text-decoration: none !important;
-  box-shadow: var(--shadow-btn) !important;
-  transition: all var(--ease) !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  border: none !important;
-  margin: 0 !important;
-}
-
-main > div:not(.showcase):not([class*="bg-blue"]):has(h2) a:hover {
-  background: var(--sky-dark) !important;
-  box-shadow: var(--shadow-btn-h) !important;
-  transform: translateY(-2px) !important;
-  color: #fff !important;
-}
-
-/* ============================================================
-   MIDDLE DARK BANNER
-   ============================================================ */
-main > div.bg-blue-900,
-div[class*="bg-blue-9"],
-.career-banner {
-  background: linear-gradient(135deg, #071830 0%, #0c3460 50%, #0369a1 100%) !important;
-  padding: 5.5rem 1.5rem !important;
-  text-align: center !important;
-  position: relative !important;
-  overflow: hidden !important;
-}
-
-main > div.bg-blue-900::before {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(56,189,248,0.1) 0%, transparent 70%) !important;
-  pointer-events: none !important;
-}
-
-main > div.bg-blue-900 h1,
-main > div.bg-blue-900 h2,
-div[class*="bg-blue-9"] h2 {
-  font-family: 'Syne', sans-serif !important;
-  font-size: clamp(1.8rem, 4vw, 2.8rem) !important;
-  font-weight: 800 !important;
-  color: #fff !important;
-  letter-spacing: -0.03em !important;
-}
-
-main > div.bg-blue-900 p,
-div[class*="bg-blue-9"] p {
-  font-family: 'DM Sans', sans-serif !important;
-  color: rgba(255,255,255,0.72) !important;
-  font-size: 1.05rem !important;
-}
-
-/* ============================================================
+/* ================================================================
    FOOTER
-   ============================================================ */
-footer, .site-footer {
-  background: #071830 !important;
-  padding: 4rem 2.5rem 2rem !important;
-  margin-top: 0 !important;
-  color: rgba(255,255,255,0.60) !important;
-  font-size: 0.9rem !important;
-  border-top: 1px solid rgba(255,255,255,0.06) !important;
+   ================================================================ */
+
+footer,
+.bg-indigo-900 {
+  background-color: var(--color-footer) !important;
+  border-top: 3px solid var(--color-accent) !important;
 }
 
-footer a { color: #7dd3fc !important; text-decoration: none !important; transition: color var(--ease) !important; }
-footer a:hover { color: #fff !important; }
-
-footer h3, footer .footer-brand {
-  font-family: 'Syne', sans-serif !important;
-  font-weight: 800 !important;
-  color: #fff !important;
-  font-size: 1.4rem !important;
-  margin-bottom: 0.35rem !important;
-  letter-spacing: -0.03em !important;
+footer p,
+footer span,
+footer a,
+.bg-indigo-900 p,
+.bg-indigo-900 a {
+  color: #B7E4C7 !important;
+  font-size: 13px;
 }
 
-footer p {
-  color: rgba(255,255,255,0.45) !important;
-  font-size: 0.85rem !important;
-  margin-top: 0.2rem !important;
-  padding: 0 !important;
+footer a:hover,
+.bg-indigo-900 a:hover {
+  color: #FFFFFF !important;
+  opacity: 1;
 }
 
-footer > p:last-child, footer .copyright {
-  border-top: 1px solid rgba(255,255,255,0.08) !important;
-  padding-top: 1.5rem !important;
-  margin-top: 2.5rem !important;
-  text-align: center !important;
-  font-size: 0.82rem !important;
-  color: rgba(255,255,255,0.35) !important;
+footer h3,
+footer h4,
+.bg-indigo-900 h3 {
+  color: #FFFFFF !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  margin-bottom: 0.75rem;
 }
 
-/* ============================================================
-   SCROLLBAR
-   ============================================================ */
-::-webkit-scrollbar { width: 7px; }
-::-webkit-scrollbar-track { background: var(--surface); }
-::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 99px; }
-::-webkit-scrollbar-thumb:hover { background: var(--ink-faint); }
-
-/* ============================================================
-   RESPONSIVE
-   ============================================================ */
-@media (max-width: 900px) {
-  main > div:not(.showcase):not([class*="bg-blue"]):has(h2) {
-    flex-direction: column !important;
-    text-align: center !important;
-    padding: 2.5rem 1.75rem !important;
-  }
-  main > div:not(.showcase):not([class*="bg-blue"]):has(h2) h2,
-  main > div:not(.showcase):not([class*="bg-blue"]):has(h2) p {
-    text-align: center !important;
-  }
+.copy-right {
+  background-color: #040D07 !important;
+  padding-bottom: 1rem !important;
+  padding-top: 1rem !important;
 }
 
-@media (max-width: 768px) {
-  header, nav, .navbar { padding: 0 1.25rem !important; }
-
-  div.grid, .grid, main .grid, #jobs-container {
-    grid-template-columns: 1fr !important;
-    padding: 0 1rem !important;
-  }
-
-  body:has(form[action*="login"]) main > div,
-  body:has(form[action*="register"]) main > div {
-    padding: 2.25rem 2rem !important;
-  }
-
-  .showcase form, main > div:first-child form {
-    flex-direction: column !important;
-    border-radius: 18px !important;
-    padding: 1.25rem !important;
-    gap: 0.75rem !important;
-  }
-
-  .showcase form input[type="text"] + input[type="text"],
-  .showcase form input[type="text"] + select {
-    border-left: none !important;
-    border-top: 1.5px solid var(--border-mid) !important;
-    padding-left: 0.5rem !important;
-  }
-
-  .showcase form button {
-    width: 100% !important;
-    justify-content: center !important;
-  }
-
-  form[action*="create"] > label,
-  form[action*="listings"] > label { margin: 1.2rem 1.5rem 0.4rem !important; }
-
-  form[action*="create"] > input,
-  form[action*="create"] > textarea,
-  form[action*="listings"] > input,
-  form[action*="listings"] > textarea {
-    width: calc(100% - 3rem) !important;
-    margin: 0 1.5rem !important;
-  }
-
-  form[action*="create"] > button[type="submit"] { margin-left: 1.5rem !important; }
-  form[action*="create"] > a { margin-left: 0.75rem !important; }
-
-  body:has(form[action*="create"]) form h2 { padding: 0.9rem 1.5rem !important; }
+.copy-right p,
+.copy-right span {
+  color: #52735A !important;
+  font-size: 12px;
 }
 
-@media (max-width: 480px) {
-  .showcase h1 { font-size: 1.9rem !important; }
-  header a[href*="login"], header a[href*="register"] {
-    padding: 0.38rem 0.8rem !important;
-    font-size: 0.82rem !important;
-  }
+
+/* ================================================================
+   UTILITY / MISC
+   ================================================================ */
+
+.shadow-md {
+  box-shadow: 0 4px 16px rgba(27, 67, 50, 0.1) !important;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 4px rgba(27, 67, 50, 0.07) !important;
+}
+
+.border-gray-300 {
+  border-color: var(--color-border) !important;
+}
+
+.text-gray-500 {
+  color: var(--color-muted) !important;
+}
+
+.text-gray-700 {
+  color: #344A38 !important;
+}
+
+.text-gray-200 {
+  color: #C8DDCB !important;
+}
+
+/* Danger/Delete button */
+.hover\:bg-red-600:hover {
+  background-color: #C0392B !important;
+  color: #FFFFFF !important;
+}
+
+/* Focus state for accessibility */
+*:focus-visible {
+  outline: 2.5px solid var(--color-accent-light);
+  outline-offset: 2px;
+}
+
+.focus\:outline-none:focus {
+  outline: none;
+}
+
+
+/* ================================================================
+   ADVANCED — hover, transitions, polish
+   ================================================================ */
+
+/* Smooth underline on nav links */
+header a::after {
+  content: '';
+  display: block;
+  height: 2px;
+  background: var(--color-accent-light);
+  transform: scaleX(0);
+  transition: transform 0.2s ease;
+  border-radius: 2px;
+}
+
+header a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Input placeholder */
+input::placeholder,
+textarea::placeholder {
+  color: #8FAF95 !important;
+  font-style: italic;
+}
+
+/* Hover underline on body links */
+a:hover {
+  text-decoration: none;
+}
+
+.hover\:underline:hover {
+  text-decoration: underline;
+}
+
+/* Transitions on interactive states */
+.hover\:shadow-md:hover {
+  box-shadow: 0 6px 20px rgba(27, 67, 50, 0.14) !important;
+}
+
+.transition {
+  transition: var(--transition) !important;
+}
+
+.duration-300 {
+  transition-duration: 300ms !important;
 }
