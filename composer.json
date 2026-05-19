@@ -1,0 +1,17 @@
+{
+    "name": "caingcoystephanie/ws03-php",
+    "description": "Job seeker application",
+    "authors": [
+        {
+            "name": "Stephanie Claire M. Caingcoy",
+            "email": "caingcoystephanie@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Framework\\":
+            "Framework/",
+            "App\\": "App/"
+        }
+    }
+}
